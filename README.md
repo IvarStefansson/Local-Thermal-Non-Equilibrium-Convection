@@ -1,21 +1,22 @@
 # Local Thermal Non-Equilibrium Convection
 
 This repository contains the run scripts for the REV-scale simulations in the manuscript
-"Local Thermal Non-Equilibrium model concepts for convective porous medium flow — comparison and convergence study"
-by Ivar Stefansson et al.
+"Local Thermal Non-Equilibrium Models in Porous Media: A Comparative Study of Convection including Conduction Effects" by Anna Mareike Kostelecky et al.
 
 The code relies on the [PorePy](https://github.com/pmgbergen/porepy/) library. The results were produced on the `develop` branch of PorePy, commit hash `a02c992467d48ed8331433810039be7e8111fcb6`.
 
 ## Reproducing the results
 
-The recommended way to reproduce the results is using Docker. Build the image using:
+A pre-built Docker image is archived on DaRUS (Data Repository of the University of Stuttgart): [https://doi.org/10.18419/darus-5878](https://doi.org/10.18419/DARUS-5878)
+
+Download `ltne_convection_v1.0.0.tar.gz` from the DaRUS record and load it:
 ```bash
-docker build -t ltne_convection .
+docker load -i ltne_convection_v1.0.0.tar
 ```
 
-Then run the container:
+Then run the container, mounting a local `results/` folder to collect the output:
 ```bash
-docker run --rm -it -v $(pwd)/results:/workdir/Local-Thermal-Non-Equilibrium-Convection/results ltne_convection
+docker run --rm -it -v $(pwd)/results:/workdir/Local-Thermal-Non-Equilibrium-Convection/results ltne_convection:v1.0.0
 ```
 
 Inside the container, run the two setup scripts:
@@ -25,6 +26,13 @@ python run_setup_II.py
 ```
 
 Results are saved to the `results/` folder as CSV files containing temperatures at different spatial locations and time steps.
+
+### Alternative: build the image from source
+
+If preferred, the image can be rebuilt from the Dockerfile in this repository:
+```bash
+docker build -t ltne_convection:v1.0.0 .
+```
 
 ## Code structure
 
